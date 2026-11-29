@@ -64,7 +64,8 @@ git merge --no-edit upstream/main
   - Kernels, codec, MTP, loaders (`escha_mlx/{ref,msl,quant,dense,moe,loader,gdn_cache,mtp,mtp_topk,mtp_batch,envs}.py`, `escha_mlx/models/*`): **Upstream wins**.
 - Ensure zero conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`) remain.
 
-### Step 4 — Mandatory Editable Re-Install (Build)
+### Step 4 — Mandatory Editable Re-Install (Build & Ready-to-Use Runtime)
+**Never finish a sync with only a git merge.** Always reinstall the package into `~/.venv-escha-mlx` so the runtime and server are updated and ready to use for the new `HEAD`:
 ```sh
 ~/.venv-escha-mlx/bin/python -m pip install -e . || ~/.venv-escha-mlx/bin/python -m pip install --upgrade escha-mlx
 ```
